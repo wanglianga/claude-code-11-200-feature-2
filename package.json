@@ -1,26 +1,20 @@
 {
-  "name": "planetarium-twin-screen",
+  "name": "planetarium-brightness-proof",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc -b && vite build --base ./",
-    "preview": "vite preview --host 127.0.0.1 --port 4173",
-    "verify": "node scripts/walkthrough.mjs && node scripts/seam-check.mjs",
-    "verify:walkthrough": "node scripts/walkthrough.mjs",
-    "verify:seam": "node scripts/seam-check.mjs",
-    "capture:seam": "node scripts/capture-seam.mjs"
+    "build": "vite build --base ./ --target esnext",
+    "preview": "vite preview --host 127.0.0.1",
+    "verify": "node scripts/brightness-check.mjs",
+    "verify:brightness": "node scripts/brightness-check.mjs"
   },
   "dependencies": {
-    "react": "19.1.0",
-    "react-dom": "19.1.0"
-  },
-  "devDependencies": {
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "4.4.1",
-    "typescript": "~5.6.3",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
     "vite": "6.3.5"
-  }
+  },
+  "devDependencies": {}
 }

@@ -3,7 +3,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: planetarium-twin-screen:latest
+    image: planetarium-brightness-proof:latest
     ports:
-      - "8080:80"
+      # 验收发布端口由任务环境变量 CC_PUBLISH_PORT 指定（本批次为 3200）；
+      # 未设置时默认发布到宿主机 8080。容器内 nginx 始终监听 80。
+      - "${CC_PUBLISH_PORT:-8080}:80"
     restart: unless-stopped
